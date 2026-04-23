@@ -1,0 +1,23 @@
+services:
+  api:
+    build: .
+    container_name: churn-api
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  ui:
+    image: python:3.11-slim
+    container_name: churn-ui
+    working_dir: /app
+    volumes:
+      - ./:/app
+    environment:
+      - API_URL=http://api:8000
+    command: >
+      sh -c "pip install --no-cache-dir streamlit==1.38.0 requests==2.32.3 plotly==5.24.1
+             && streamlit run app.py --server.port=8501 --server.address=0.0.0.0"
+    ports:
+      - "8501:8501"
+    depends_on:
+      - api

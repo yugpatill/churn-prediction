@@ -1,0 +1,11 @@
+.git
+.venv
+venv
+__pycache__
+*.pyc
+.DS_Store
+notebooks/
+data/
+artifacts/*.png
+.ipynb_checkpoints
+.pytest_cache
